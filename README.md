@@ -4,6 +4,15 @@ Answer Map is a realtime interview copilot built as a focused Cluely hiring arti
 
 The proof is not a checklist. Every extracted ask receives its own generated answer, one combined answer covers the full question, and coverage advances only when an exact quote exists in a finalized candidate turn.
 
+[Open the public Guided demo](https://answer-map.vercel.app)
+
+## Product preview
+
+![Answer Map completing every ask in the deterministic public Guided demo](docs/assets/screenshots/guided-demo.webp)
+
+The preview shows the deterministic Guided replay. It does not use a live
+microphone or expose private Proof Pack data or API credentials.
+
 ## Product contract
 
 - Transcript text paints immediately; it never waits for answer analysis.
