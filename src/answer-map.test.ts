@@ -12,7 +12,7 @@ import { createGuidedDemoAnalyzer, guidedDemo } from './guided-demo.ts'
 describe('Answer Map engine', () => {
   test('turns a finalized compound question into unanswered obligations', async () => {
     const analyze: AnalyzeConversation = async () => ({
-      question: 'What did you build, what was technically difficult, and why does it matter to Cluely?',
+      question: 'What did you build, what was technically difficult, and why does it matter to candidates?',
       obligations: [
         {
           id: 'what-was-built',
@@ -27,8 +27,8 @@ describe('Answer Map engine', () => {
           evidence: null,
         },
         {
-          id: 'cluely-relevance',
-          label: 'Why it matters to Cluely',
+          id: 'candidate-relevance',
+          label: 'Why it matters to candidates',
           status: 'unanswered',
           evidence: null,
         },
@@ -40,13 +40,13 @@ describe('Answer Map engine', () => {
       transcriptEvent({
         id: 'turn-question',
         speaker: 'questioner',
-        text: 'What did you build, what was technically difficult, and why does it matter to Cluely?',
+        text: 'What did you build, what was technically difficult, and why does it matter to candidates?',
       }),
     )
 
     expect(snapshot.phase).toBe('answering')
     expect(snapshot.question).toBe(
-      'What did you build, what was technically difficult, and why does it matter to Cluely?',
+      'What did you build, what was technically difficult, and why does it matter to candidates?',
     )
     expect(snapshot.obligations).toEqual([
       {
@@ -62,8 +62,8 @@ describe('Answer Map engine', () => {
         evidence: null,
       },
       {
-        id: 'cluely-relevance',
-        label: 'Why it matters to Cluely',
+        id: 'candidate-relevance',
+        label: 'Why it matters to candidates',
         status: 'unanswered',
         evidence: null,
       },
@@ -100,8 +100,8 @@ describe('Answer Map engine', () => {
             },
           },
           {
-            id: 'cluely-relevance',
-            label: 'Why it matters to Cluely',
+            id: 'candidate-relevance',
+            label: 'Why it matters to candidates',
             status: 'covered',
             evidence: {
               turnId: 'turn-answer',
@@ -229,7 +229,7 @@ describe('Answer Map engine', () => {
     expect(snapshot.obligations.map(({ id }) => id)).toEqual([
       'what-was-built',
       'technical-difficulty',
-      'cluely-relevance',
+      'candidate-relevance',
     ])
     expect(snapshot.obligations[0]?.label).toBe('What was built')
     expect(snapshot.obligations[0]?.status).toBe('covered')
@@ -352,11 +352,11 @@ describe('Answer Map engine', () => {
 
       if (latest?.speaker === 'questioner') {
         return {
-          question: 'Why does it matter to Cluely?',
+          question: 'Why does it matter to candidates?',
           obligations: [
             {
-              id: 'cluely-relevance',
-              label: 'Why it matters to Cluely',
+              id: 'candidate-relevance',
+              label: 'Why it matters to candidates',
               status: 'unanswered',
               evidence: null,
             },
@@ -366,11 +366,11 @@ describe('Answer Map engine', () => {
 
       if (latest?.text.startsWith('Correction:')) {
         return {
-          question: 'Why does it matter to Cluely?',
+          question: 'Why does it matter to candidates?',
           obligations: [
             {
-              id: 'cluely-relevance',
-              label: 'Why it matters to Cluely',
+              id: 'candidate-relevance',
+              label: 'Why it matters to candidates',
               status: 'partial',
               evidence: {
                 turnId: latest.id,
@@ -382,11 +382,11 @@ describe('Answer Map engine', () => {
       }
 
       return {
-        question: 'Why does it matter to Cluely?',
+        question: 'Why does it matter to candidates?',
         obligations: [
           {
-            id: 'cluely-relevance',
-            label: 'Why it matters to Cluely',
+            id: 'candidate-relevance',
+            label: 'Why it matters to candidates',
             status: 'covered',
             evidence: {
               turnId: latest?.id ?? '',
@@ -402,7 +402,7 @@ describe('Answer Map engine', () => {
       transcriptEvent({
         id: 'turn-question',
         speaker: 'questioner',
-        text: 'Why does it matter to Cluely?',
+        text: 'Why does it matter to candidates?',
       }),
     )
     const covered = await engine.ingest(
@@ -423,8 +423,8 @@ describe('Answer Map engine', () => {
     expect(covered.obligations[0]?.status).toBe('covered')
     expect(corrected.phase).toBe('answering')
     expect(corrected.obligations[0]).toEqual({
-      id: 'cluely-relevance',
-      label: 'Why it matters to Cluely',
+      id: 'candidate-relevance',
+      label: 'Why it matters to candidates',
       status: 'partial',
       evidence: {
         turnId: 'turn-correction',
@@ -732,7 +732,7 @@ describe('Answer Map engine', () => {
     expect(firstAnswerSnapshot.guidance?.points.map(({ obligationId }) => obligationId)).toEqual([
       'what-was-built',
       'technical-difficulty',
-      'cluely-relevance',
+      'candidate-relevance',
     ])
     expect(nextAnswerSuggestion(firstAnswerSnapshot)?.obligationId).toBe(
       'technical-difficulty',
@@ -755,7 +755,7 @@ describe('Answer Map engine', () => {
     expect(completedSnapshot.obligations[2]?.evidence?.quote).toBe(
       guidedDemo.answers[2]?.text,
     )
-    expect(completedSnapshot.guidance?.fullAnswer?.text).toContain('For Cluely')
+    expect(completedSnapshot.guidance?.fullAnswer?.text).toContain('Candidates can see')
     expect(completedSnapshot.guidance?.points).toHaveLength(3)
     expect(nextAnswerSuggestion(completedSnapshot)).toBeNull()
   })
@@ -846,7 +846,7 @@ describe('Answer Map engine', () => {
     expect(outOfOrder.guidance?.points.map(({ obligationId }) => obligationId)).toEqual([
       'what-was-built',
       'technical-difficulty',
-      'cluely-relevance',
+      'candidate-relevance',
     ])
     expect(nextAnswerSuggestion(outOfOrder)?.obligationId).toBe('what-was-built')
   })
@@ -963,7 +963,7 @@ describe('Answer Map engine', () => {
 })
 
 const outreachQuestion =
-  'What did you build, what was technically difficult, and why does it matter to Cluely?'
+  'What did you build, what was technically difficult, and why does it matter to candidates?'
 
 function outreachQuestionAnalysis() {
   return {
@@ -982,8 +982,8 @@ function outreachQuestionAnalysis() {
         evidence: null,
       },
       {
-        id: 'cluely-relevance',
-        label: 'Why it matters to Cluely',
+        id: 'candidate-relevance',
+        label: 'Why it matters to candidates',
         status: 'unanswered' as const,
         evidence: null,
       },

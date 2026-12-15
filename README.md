@@ -1,6 +1,6 @@
 # Answer Map
 
-Answer Map is a realtime interview copilot built as a focused Cluely hiring artifact. It listens to the interview, decomposes compound questions into explicit asks, streams a personalized “say this next” cue, and tracks the candidate’s actual answer against every ask in any order.
+Answer Map is a realtime interview copilot. It listens to the interview, decomposes compound questions into explicit asks, streams a personalized “say this next” cue, and tracks the candidate’s actual answer against every ask in any order.
 
 The proof is not a checklist. Every extracted ask receives its own generated answer, one combined answer covers the full question, and coverage advances only when an exact quote exists in a finalized candidate turn.
 

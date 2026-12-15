@@ -7,7 +7,7 @@ import type {
 } from './answer-map.ts'
 
 const questionText =
-  'What did you build, what was technically difficult, and why does it matter to Cluely?'
+  'What did you build, what was technically difficult, and why does it matter to candidates?'
 const builtEvidence =
   'I built Answer Map, a realtime interview copilot that turns compound questions into a grounded answer plan and tracks what you actually say against every ask.'
 const technicalPartialEvidence =
@@ -15,7 +15,7 @@ const technicalPartialEvidence =
 const technicalEvidence =
   'The real constraint was serializing finalized analyses so out-of-order model calls could not overwrite newer state, while requiring an exact quote before any ask becomes covered.'
 const relevanceEvidence =
-  'For Cluely, it is direct proof that I like building low-latency conversation intelligence where the AI is useful in the moment and still has to earn the user’s trust.'
+  'Candidates can see which parts they missed before they finish answering, even if they answered the question out of order.'
 
 export const guidedDemo = {
   question: {
@@ -73,8 +73,8 @@ export function createGuidedDemoAnalyzer(): AnalyzeConversation {
       technicalObligation(transcript),
       obligationFromEvidence(
         transcript,
-        'cluely-relevance',
-        'Why it matters to Cluely',
+        'candidate-relevance',
+        'Why it matters to candidates',
         relevanceEvidence,
       ),
     ]
@@ -102,7 +102,7 @@ function guidedGuidance(
       grounding: [{ kind: 'fact', factId: 'answer-map-correctness' }],
     },
     {
-      obligationId: 'cluely-relevance',
+      obligationId: 'candidate-relevance',
       text: relevanceEvidence,
       grounding: [
         { kind: 'fact', factId: 'answer-map-product' },

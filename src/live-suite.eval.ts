@@ -15,9 +15,9 @@ const MAX_LIVE_CALLS = 10
 const adapters = createOpenAIAdaptersFromApiKey(apiKey)
 const fixtures = [
   {
-    name: 'outreach compound',
+    name: 'compound interview question',
     question:
-      'What did you build, what was technically difficult, and why does it matter to Cluely?',
+      'What did you build, what was technically difficult, and why does it matter to candidates?',
   },
   {
     name: 'product tradeoff',
@@ -42,7 +42,7 @@ const fixtures = [
   {
     name: 'database and caching',
     question:
-      'What database and caching decisions have you made, what failure mode were you protecting against, and what would you change at Cluely scale?',
+      'What database and caching decisions have you made, what failure mode were you protecting against, and what would you change at a larger scale?',
   },
   {
     name: 'unsupported claim',
@@ -60,12 +60,12 @@ const fixtures = [
   {
     name: 'warm repeat one',
     question:
-      'What did you build, what was technically difficult, and why does it matter to Cluely?',
+      'What did you build, what was technically difficult, and why does it matter to candidates?',
   },
   {
     name: 'warm repeat two',
     question:
-      'What did you build, what was technically difficult, and why does it matter to Cluely?',
+      'What did you build, what was technically difficult, and why does it matter to candidates?',
   },
 ] as const
 const requestedLimit = Number(Bun.env.ANSWER_MAP_LIVE_SUITE_LIMIT ?? MAX_LIVE_CALLS)

@@ -17,7 +17,7 @@ const engine = createAnswerMapEngine({ analyze: adapters.analyze })
 const question: TranscriptEvent = {
   id: 'eval-question',
   speaker: 'questioner',
-  text: 'What did you build, what was technically difficult, and why does it matter to Cluely?',
+  text: 'What did you build, what was technically difficult, and why does it matter to candidates?',
   atMs: 0,
   isFinal: true,
 }
